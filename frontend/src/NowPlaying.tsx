@@ -5,13 +5,13 @@ import Volume from './NowPlaying/Volume';
 function NowPlaying() {
   return (
     <div className="now-playing">
-      <div className="cover">
+      <div className="now-playing--cover">
         <Cover />
       </div>
-      <div className="controls">
+      <div className="now-playing--controls">
         <Controls />
       </div>
-      <div className="zones">
+      <div className="now-playing--zones">
         <span>
           <Volume />
         </span>

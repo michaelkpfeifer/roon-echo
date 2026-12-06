@@ -18,6 +18,7 @@
 @import './global/zone-row.css';
 @import './global/zones.css';
 @import './notifications.css';
+@import './now-playing.css';
 
 :root {
   /* Colors */
@@ -96,43 +97,6 @@ body {
   height: 120px;
   box-sizing: border-box;
   background-color: var(--bg-secondary);
-}
-
-.now-playing {
-  display: flex;
-  flex: 7;
-  flex-direction: row;
-  box-sizing: border-box;
-  align-items: center;
-  min-height: 0;
-  padding-left: 16px;
-  padding-right: 16px;
-}
-
-.cover {
-  flex: 1;
-  box-sizing: border-box;
-}
-
-.cover > :first-child {
-  display: flex;
-  align-items: center;
-}
-
-.cover img {
-  width: 72px;
-  height: auto;
-  margin-right: 16px;
-}
-
-.controls {
-  flex: 1;
-  box-sizing: border-box;
-}
-
-.zones {
-  flex: 1;
-  box-sizing: border-box;
 }
 
 .heading-display {
