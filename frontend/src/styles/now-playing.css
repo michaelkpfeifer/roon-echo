@@ -1,0 +1,36 @@
+.now-playing {
+  display: flex;
+  flex: 7;
+  flex-direction: row;
+  box-sizing: border-box;
+  align-items: center;
+  min-height: 0;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.now-playing--cover {
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.now-playing--cover > :first-child {
+  display: flex;
+  align-items: center;
+}
+
+.now-playing--cover img {
+  width: 72px;
+  height: auto;
+  margin-right: 16px;
+}
+
+.now-playing--controls {
+  flex: 1;
+  box-sizing: border-box;
+}
+
+.now-playing--zones {
+  flex: 1;
+  box-sizing: border-box;
+}
