@@ -1,4 +1,5 @@
 import fp from 'lodash/fp';
+import { X } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 
 import AlbumCard from './AlbumCard';
@@ -109,6 +110,17 @@ function Albums() {
           value={albumOrArtistPattern}
           onChange={(e) => setAlbumOrArtistPattern(e.target.value)}
         />
+
+        {albumOrArtistPattern && (
+          <button
+            type="button"
+            className="filter__clear"
+            aria-label="Clear albums filter"
+            onClick={() => setAlbumOrArtistPattern('')}
+          >
+            <X size={16} />
+          </button>
+        )}
       </div>
       <div className="albums-container">
         {fp
