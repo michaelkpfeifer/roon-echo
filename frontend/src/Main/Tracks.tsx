@@ -1,4 +1,5 @@
 import fp from 'lodash/fp';
+import { X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 import TrackRow from './TrackRow';
@@ -77,6 +78,17 @@ function Tracks() {
           value={albumArtistOrTrackPattern}
           onChange={(e) => setAlbumArtistOrTrackPattern(e.target.value)}
         />
+
+        {albumArtistOrTrackPattern && (
+          <button
+            type="button"
+            className="filter__clear"
+            aria-label="Clear tracks filter"
+            onClick={() => setAlbumArtistOrTrackPattern('')}
+          >
+            <X size={16} />
+          </button>
+        )}
       </div>
       <div className="tracks-container">
         {filteredTracksWithAlbum.map(({ roonAlbum, roonTrack }) => (
