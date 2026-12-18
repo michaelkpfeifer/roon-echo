@@ -110,6 +110,7 @@ body {
 .heading-item-count {
   margin-bottom: 1.5rem;
   color: var(--heading-item-count-color);
+  font-weight: 700;
 }
 
 .filter {
