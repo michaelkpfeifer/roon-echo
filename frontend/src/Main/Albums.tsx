@@ -101,7 +101,8 @@ function Albums() {
     <>
       <h1 className="heading-display">Albums</h1>
       <p className="heading-item-count">
-        {albumsCount(albumAggregates)} albums
+        {albumsCount(filteredAlbumAggregates)} of {albumsCount(albumAggregates)}{' '}
+        albums
       </p>
       <div className="filter">
         <input
