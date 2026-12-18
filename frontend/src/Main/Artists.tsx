@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react';
 
 import ArtistCard from './ArtistCard';
 import { useData } from '../DataContext';
-import { artistsCount } from '../utils';
 
 function Artists() {
   const [artistPattern, setArtistPattern] = useState('');
@@ -43,7 +42,8 @@ function Artists() {
     <>
       <h1 className="heading-display">Artists</h1>
       <p className="heading-item-count">
-        {artistsCount(albumAggregates)} artists
+        {filteredRoonAlbumArtistNames.length} of {roonAlbumArtistNames.length}{' '}
+        artists
       </p>
       <div className="filter">
         <input
