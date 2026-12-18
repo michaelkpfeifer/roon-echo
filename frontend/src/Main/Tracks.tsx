@@ -69,7 +69,7 @@ function Tracks() {
     <>
       <h1 className="heading-display">Tracks</h1>
       <p className="heading-item-count">
-        {tracksCount(albumAggregates)} tracks
+        {filteredTracksWithAlbum.length} of {tracksWithAlbum.length} tracks
       </p>
       <div className="filter">
         <input
