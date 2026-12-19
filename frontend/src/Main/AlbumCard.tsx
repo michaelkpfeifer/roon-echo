@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { Ban, Check, CopyCheck } from 'lucide-react';
+import { Ban, CircleCheck, Check, CopyCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 import type { AlbumAggregate } from '../../../shared/internal/albumAggregate';
@@ -32,19 +32,26 @@ const albumArt = (
     AlbumAggregate,
     { stage: 'withRoonTracks' | 'withMbMatch' | 'withoutMbMatch' }
   >,
+  isSelected: boolean,
 ) => {
-  return albumAggregate.roonAlbum.imageKey ? (
-    <img
-      src={`${coreUrl}/api/image/${albumAggregate.roonAlbum.imageKey}?scale=fit&width=150&height=150`}
-      alt={albumAggregate.roonAlbum.roonAlbumName}
-      className="album-card__image"
-    />
-  ) : (
-    <img
-      src={noAlbumArt}
-      alt={albumAggregate.roonAlbum.roonAlbumName}
-      className="album-card__image"
-    />
+  const imageSrc = albumAggregate.roonAlbum.imageKey
+    ? `${coreUrl}/api/image/${albumAggregate.roonAlbum.imageKey}?scale=fit&width=150&height=150`
+    : noAlbumArt;
+
+  return (
+    <div className="album-card--image-wrapper">
+      <div className={clsx({ 'album-card--image-selected': isSelected })}>
+        <img
+          src={imageSrc}
+          alt={albumAggregate.roonAlbum.roonAlbumName}
+          className={'album-card__image'}
+        />
+
+        {isSelected && (
+          <CircleCheck className="album-card--image-selected-check" />
+        )}
+      </div>
+    </div>
   );
 };
 
@@ -146,12 +153,12 @@ function AlbumAggregateWithRoonTracks({
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
-      className={clsx('album-card', { 'album-card--selected': isSelected })}
+      className="album-card"
       onPointerDown={(e) => handlePointerDown(e, albumAggregate)}
       onPointerUp={() => handlePointerUp()}
       onClick={handleClick}
     >
-      {albumArt(coreUrl, albumAggregate)}
+      {albumArt(coreUrl, albumAggregate, isSelected)}
       <AlbumData
         stage={albumAggregate.stage}
         roonAlbumName={albumAggregate.roonAlbum.roonAlbumName}
@@ -209,12 +216,12 @@ function AlbumAggregateWithMbMatch({
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
-      className={clsx('album-card', { 'album-card--selected': isSelected })}
+      className="album-card"
       onPointerDown={(e) => handlePointerDown(e, albumAggregate)}
       onPointerUp={() => handlePointerUp()}
       onClick={handleClick}
     >
-      {albumArt(coreUrl, albumAggregate)}
+      {albumArt(coreUrl, albumAggregate, isSelected)}
       <AlbumData
         stage={albumAggregate.stage}
         roonAlbumName={albumAggregate.roonAlbum.roonAlbumName}
@@ -272,12 +279,12 @@ function AlbumAggregateWithoutMbMatch({
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-static-element-interactions
     <div
-      className={clsx('album-card', { 'album-card--selected': isSelected })}
+      className="album-card"
       onPointerDown={(e) => handlePointerDown(e, albumAggregate)}
       onPointerUp={() => handlePointerUp()}
       onClick={handleClick}
     >
-      {albumArt(coreUrl, albumAggregate)}
+      {albumArt(coreUrl, albumAggregate, isSelected)}
       <AlbumData
         stage={albumAggregate.stage}
         roonAlbumName={albumAggregate.roonAlbum.roonAlbumName}

@@ -9,18 +9,40 @@
   box-sizing: border-box;
 }
 
-.album-card--selected {
-  outline: 2px solid #e8a33d;
-  outline-offset: 2px;
-  border-radius: 4px;
+.album-card--image-wrapper {
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.album-card--image-selected {
+}
+
+.album-card--image-selected::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--album-card-selection-overlay);
+  pointer-events: none;
+}
+
+.album-card--image-selected-check {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 1;
+  color: black;
+  background: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
 }
 
 .album-card__image {
+  display: block;
   width: 150px;
   height: 150px;
   object-fit: cover;
   border-radius: 4px;
-  margin-bottom: 12px;
   box-sizing: border-box;
   cursor: pointer;
 }

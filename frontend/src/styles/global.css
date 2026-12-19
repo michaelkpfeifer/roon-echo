@@ -33,6 +33,7 @@
   --track-list-track-secondary: #666666;
   --album-card-text-primary: #111111;
   --album-card-text-secondary: #666666;
+  --album-card-selection-overlay: rgba(30, 100, 220, 0.2);
   --filter-input-border-unselected: #cccccc;
   --filter-input-border-selected: #aaaaee;
   --filter-input-border-invalid: #dd2244;
