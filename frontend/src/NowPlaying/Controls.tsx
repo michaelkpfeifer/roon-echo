@@ -1,3 +1,5 @@
+import { Pause, Play } from 'lucide-react';
+
 import { useApp } from '../AppContext';
 import { usePlayback } from '../PlaybackContext';
 import { socket } from '../socket';
@@ -43,7 +45,7 @@ function Controls() {
           }}
           disabled={selectedZone.state === 'paused'}
         >
-          Pause
+          <Pause />
         </button>
       </span>
       <span style={{ flex: 1 }}>
@@ -54,7 +56,7 @@ function Controls() {
           }}
           disabled={selectedZone.state === 'playing'}
         >
-          Play
+          <Play />
         </button>
       </span>
     </div>
